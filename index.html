@@ -54,6 +54,7 @@
 
         /* Gradient text */
         .gradient-text {
+            color: #ff2d78;
             background: linear-gradient(135deg, #ff2d78, #d946ef, #8b5cf6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -61,6 +62,7 @@
         }
 
         .gradient-text-subtle {
+            color: #ff2d78;
             background: linear-gradient(135deg, #ff2d78, #d946ef);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -70,10 +72,6 @@
         /* Glow effects */
         .glow-pink {
             box-shadow: 0 0 20px rgba(255, 45, 120, 0.3), 0 0 60px rgba(255, 45, 120, 0.1);
-        }
-
-        .glow-pink-lg {
-            box-shadow: 0 0 30px rgba(255, 45, 120, 0.4), 0 0 80px rgba(255, 45, 120, 0.15);
         }
 
         .glow-pink-subtle {
@@ -87,7 +85,7 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 45, 120, 0.1);
             border-radius: 1rem;
-            transition: all 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .glass-card:hover {
@@ -216,11 +214,9 @@
             width: 22px;
             height: 22px;
             margin-top: 2px;
-            background: linear-gradient(135deg, #ff2d78, #d946ef);
+            display: inline-block;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background-color: #ff2d78;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white' width='14' height='14'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: center;
@@ -295,7 +291,7 @@
         }
 
         .faq-item.active .faq-content {
-            max-height: 500px;
+            max-height: 2000px;
         }
 
         .faq-content-inner {
@@ -404,11 +400,21 @@
         ::-webkit-scrollbar-thumb { background: #1e1e32; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #ff2d78; }
     </style>
+
+    <!-- Noscript fallback: make .reveal elements visible when JS is disabled -->
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        </style>
+    </noscript>
 </head>
 <body class="antialiased grid-overlay">
 
 <!-- ==================== MAIN PAGE ==================== -->
-<div id="mainPage">
+<main id="mainPage">
 
     <!-- ========== HERO SECTION ========== -->
     <section class="hero-bg min-h-screen flex items-center relative pt-8 pb-16 md:py-0">
@@ -853,11 +859,11 @@
                 <div class="space-y-3">
                     <!-- FAQ 1 -->
                     <div class="faq-item active">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button class="faq-toggle" aria-expanded="true" aria-controls="faq1-content" onclick="toggleFaq(this)">
                             <span>Is this really free? What's the catch?</span>
-                            <span class="icon">+</span>
+                            <span class="icon" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-content">
+                        <div class="faq-content" id="faq1-content" role="region">
                             <div class="faq-content-inner">
                                 Yes, it's 100% free. No credit card. No trial. We created this because most marketing and comms leaders are overwhelmed by AI noise and don't know where to start safely. In return, we'll send you occasional, relevant emails about AI for marketing and communications, and you'll have the option (never the obligation) to join our community or work with us more closely.
                             </div>
@@ -866,11 +872,11 @@
 
                     <!-- FAQ 2 -->
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button class="faq-toggle" aria-expanded="false" aria-controls="faq2-content" onclick="toggleFaq(this)">
                             <span>Will this work if my team is at a beginner level with AI?</span>
-                            <span class="icon">+</span>
+                            <span class="icon" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-content">
+                        <div class="faq-content" id="faq2-content" role="region">
                             <div class="faq-content-inner">
                                 Yes. The plan is designed assuming your team has little to no formal AI training. You don't need a technical background. If your team is further along, you'll still benefit from the structure, governance templates, and workflow libraries.
                             </div>
@@ -879,11 +885,11 @@
 
                     <!-- FAQ 3 -->
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button class="faq-toggle" aria-expanded="false" aria-controls="faq3-content" onclick="toggleFaq(this)">
                             <span>What if we're already experimenting with AI tools?</span>
-                            <span class="icon">+</span>
+                            <span class="icon" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-content">
+                        <div class="faq-content" id="faq3-content" role="region">
                             <div class="faq-content-inner">
                                 Perfect. Many teams are experimenting in silos with tools like ChatGPT, Copilot, or Claude. This plan helps you turn scattered experiments into a coordinated, measured program&mdash;with clear workflows, standards, and governance&mdash;so you can scale what works and shut down what doesn't.
                             </div>
@@ -892,11 +898,11 @@
 
                     <!-- FAQ 4 -->
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button class="faq-toggle" aria-expanded="false" aria-controls="faq4-content" onclick="toggleFaq(this)">
                             <span>Is this only for EU-based organizations?</span>
-                            <span class="icon">+</span>
+                            <span class="icon" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-content">
+                        <div class="faq-content" id="faq4-content" role="region">
                             <div class="faq-content-inner">
                                 No. The frameworks work globally. That said, we've built this with a strong focus on European organizations and those subject to EU regulations (EU AI Act, GDPR). If you operate in or with Europe, you'll find this especially relevant.
                             </div>
@@ -905,11 +911,11 @@
 
                     <!-- FAQ 5 -->
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button class="faq-toggle" aria-expanded="false" aria-controls="faq5-content" onclick="toggleFaq(this)">
                             <span>How will my information be used?</span>
-                            <span class="icon">+</span>
+                            <span class="icon" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-content">
+                        <div class="faq-content" id="faq5-content" role="region">
                             <div class="faq-content-inner">
                                 We'll use your details to send you the 90-day plan and follow-up resources around AI for marketing and communications. We will never sell your data. You can unsubscribe at any time with one click.
                             </div>
@@ -918,11 +924,11 @@
 
                     <!-- FAQ 6 -->
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button class="faq-toggle" aria-expanded="false" aria-controls="faq6-content" onclick="toggleFaq(this)">
                             <span>Can I share this with my team?</span>
-                            <span class="icon">+</span>
+                            <span class="icon" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-content">
+                        <div class="faq-content" id="faq6-content" role="region">
                             <div class="faq-content-inner">
                                 Yes. In fact, we encourage it. Share the plan with your marketing, comms, HR, and IT colleagues and use it as a starting point for your AI adoption discussions.
                             </div>
@@ -1018,7 +1024,7 @@
         </div>
     </footer>
 
-</div><!-- end mainPage -->
+</main><!-- end mainPage -->
 
 
 <!-- ==================== THANK YOU PAGE ==================== -->
@@ -1087,14 +1093,16 @@
         const item = btn.parentElement;
         const isActive = item.classList.contains('active');
 
-        // Close all
+        // Close all and reset aria-expanded
         document.querySelectorAll('.faq-item').forEach(el => {
             el.classList.remove('active');
+            el.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
         });
 
         // Open clicked (if it was closed)
         if (!isActive) {
             item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
         }
     }
 
@@ -1120,6 +1128,7 @@
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
             }
         });
     }, {
